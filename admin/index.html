@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Portfolio admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#060509; --panel:#0E0B15; --panel-2:#15111F; --line:rgba(205,209,217,.14);
+  --ink:#F5F6F9; --soft:#B3B8C4; --dim:#808696; --violet:#B14DFF; --ok:#4BE39A; --bad:#FF7A93;
+  --f:"Josefin Sans","Futura","Avenir Next",Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);
+  background-image:radial-gradient(60% 40% at 85% 0%,rgba(91,26,158,.25),transparent 70%)}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--ink)}
+:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 120px max(16px,env(safe-area-inset-right,0px))}
+[hidden]{display:none!important}
+
+/* login */
+.login{min-height:100vh;display:grid;place-items:center;padding:24px}
+.card{width:min(420px,100%);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:28px}
+.card h1{margin:0 0 6px;font-size:24px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.card p{margin:0 0 20px;color:var(--soft)}
+
+/* bar */
+.bar{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:14px 0;margin-bottom:8px;
+  background:linear-gradient(180deg,rgba(6,5,9,.96),rgba(6,5,9,.86));backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar h1{margin:0;font-size:17px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;flex:1}
+.status{font-size:14px;color:var(--dim)}
+.status.ok{color:var(--ok)} .status.bad{color:var(--bad)} .status.busy{color:var(--soft)}
+
+/* controls */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(205,209,217,.3);background:rgba(255,255,255,.05);font-size:14px;font-weight:500;letter-spacing:.06em;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:rgba(245,246,249,.7)}
+.btn.primary{background:linear-gradient(180deg,#C77BFF,#8E2DE2);border-color:transparent;color:#fff}
+.btn.primary:disabled{opacity:.45;cursor:default}
+.btn.small{min-height:36px;padding:0 13px;font-size:13px}
+.btn.danger{color:var(--bad);border-color:rgba(255,122,147,.4)}
+label{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:0 0 6px}
+input[type=text],input[type=password],input[type=url],input[type=email],select,textarea{
+  width:100%;min-height:44px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel-2);font-size:16px}
+textarea{min-height:96px;resize:vertical;line-height:1.5}
+.field{margin-bottom:14px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px}
+@media (max-width:640px){.row,.row3{grid-template-columns:1fr}}
+.hint{margin:-6px 0 14px;font-size:13px;color:var(--dim)}
+
+/* sections */
+section{margin-top:30px}
+section > h2{margin:0 0 14px;font-size:20px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.item{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
+.item-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}
+.item-head strong{flex:1;font-weight:600;letter-spacing:.04em}
+.adds{display:flex;flex-wrap:wrap;gap:10px}
+
+/* projects */
+.proj{display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px}
+@media (max-width:640px){.proj{grid-template-columns:1fr}.proj .thumb{max-width:200px}}
+.thumb{position:relative;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#0B0911;border:1px solid var(--line);display:grid;place-items:center;color:var(--dim);font-size:13px;text-align:center;padding:8px}
+.thumb img,.thumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.media-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.progress{height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:10px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#C77BFF,#fff);transition:width .2s}
+.filelabel{font-size:12px;color:var(--soft);margin-top:6px;overflow-wrap:anywhere}
+.err{color:var(--bad);font-size:14px;margin-top:10px}
+</style>
+</head>
+<body>
+
+<div class="login" id="login">
+  <form class="card" id="login-form">
+    <h1>Admin</h1>
+    <p>Edit your portfolio: texts, projects, covers and videos.</p>
+    <div class="field">
+      <label for="pw">Password</label>
+      <input type="password" id="pw" autocomplete="current-password" required>
+    </div>
+    <button class="btn primary" type="submit" style="width:100%">Sign in</button>
+    <p class="err" id="login-err" hidden></p>
+  </form>
+</div>
+
+<div class="wrap" id="app" hidden>
+  <div class="bar">
+    <h1>Portfolio admin</h1>
+    <span class="status" id="status" role="status" aria-live="polite"></span>
+    <a class="btn small" href="/" target="_blank" rel="noopener">View site</a>
+    <button class="btn primary" type="button" id="save" disabled>Save changes</button>
+  </div>
+
+  <section>
+    <h2>Top of the page</h2>
+    <div class="panel">
+      <div class="row">
+        <div class="field"><label for="h-loc">Location</label><input type="text" id="h-loc" data-bind="hero.location"></div>
+        <div class="field"><label for="h-role">Profession line</label><input type="text" id="h-role" data-bind="hero.role"></div>
+      </div>
+      <div class="field"><label for="h-intro">Short intro</label><input type="text" id="h-intro" data-bind="hero.intro"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>About</h2>
+    <div class="panel">
+      <div class="field"><label for="about">About text</label><textarea id="about" rows="8" data-bind="about" data-kind="paras"></textarea></div>
+      <p class="hint">Leave an empty line between paragraphs.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+    <div id="xp-list"></div>
+    <button class="btn small" type="button" id="xp-add">+ Add a role</button>
+  </section>
+
+  <section>
+    <h2>Skills &amp; programs</h2>
+    <div class="panel row">
+      <div class="field"><label for="skills">Skills</label><textarea id="skills" rows="8" data-bind="skills" data-kind="lines"></textarea></div>
+      <div class="field"><label for="programs">Programs</label><textarea id="programs" rows="8" data-bind="programs" data-kind="lines"></textarea></div>
+    </div>
+    <p class="hint" style="margin-top:8px">One per line.</p>
+  </section>
+
+  <section>
+    <h2>Contact</h2>
+    <div class="panel">
+      <div class="row">
+        <div class="field"><label for="c-email">Email</label><input type="email" id="c-email" data-bind="contact.email"></div>
+        <div class="field"><label for="c-ig">Instagram username</label><input type="text" id="c-ig" data-bind="contact.instagram"></div>
+        <div class="field"><label for="c-wa">WhatsApp number</label><input type="text" id="c-wa" data-bind="contact.whatsapp"></div>
+        <div class="field"><label for="c-tg">Telegram username</label><input type="text" id="c-tg" data-bind="contact.telegram"></div>
+      </div>
+      <div class="field"><label for="c-loc">Location</label><input type="text" id="c-loc" data-bind="contact.location"></div>
+      <p class="hint">Leave a field empty to hide it on the site.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Projects</h2>
+    <div class="adds" style="margin-bottom:12px"><button class="btn small" type="button" data-add-project="top">+ Add project at the top</button></div>
+    <div id="proj-list"></div>
+    <div class="adds"><button class="btn small" type="button" data-add-project="bottom">+ Add project at the end</button></div>
+  </section>
+</div>
+
+<script type="module">
+import { upload } from 'https://esm.sh/@vercel/blob@2.9.0/client';
+
+const CATS = { instagram: 'Instagram', ai: 'AI creation', ugc: 'UGC', freestyle: 'Freestyle' };
+let pw = '';
+let data = null;
+let dirty = false;
+let toDelete = [];      // uploaded files replaced or removed: deleted after the next successful save
+let busyUploads = 0;
+
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+const authHeaders = () => ({ 'x-admin-password': encodeURIComponent(pw) });
+const isBlob = (u) => /^https:\/\/[a-z0-9-]+\.public\.blob\.vercel-storage\.com\//i.test(u || '');
+
+function status(text, kind = '') { const s = $('#status'); s.textContent = text; s.className = 'status ' + kind; }
+function markDirty() { dirty = true; refreshSave(); status('Unsaved changes'); }
+function refreshSave() { $('#save').disabled = !dirty || busyUploads > 0; }
+window.addEventListener('beforeunload', (e) => { if (dirty || busyUploads) { e.preventDefault(); e.returnValue = ''; } });
+
+/* ---------- sign in ---------- */
+try { pw = sessionStorage.getItem('adminpw') || ''; } catch (e) {}
+if (pw) tryLogin(true);
+
+$('#login-form').addEventListener('submit', (e) => { e.preventDefault(); pw = $('#pw').value; tryLogin(false); });
+
+async function tryLogin(silent) {
+  const err = $('#login-err'); err.hidden = true;
+  try {
+    const r = await fetch('/api/login', { method: 'POST', headers: authHeaders() });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || 'Could not sign in.');
+    try { sessionStorage.setItem('adminpw', pw); } catch (e) {}
+    $('#login').hidden = true; $('#app').hidden = false;
+    await load();
+  } catch (e) {
+    try { sessionStorage.removeItem('adminpw'); } catch (x) {}
+    if (!silent) { err.textContent = e.message; err.hidden = false; }
+  }
+}
+
+/* ---------- load ---------- */
+async function load() {
+  status('Loading…', 'busy');
+  let r = await fetch('/api/content?fresh=1', { cache: 'no-store' });
+  if (r.status !== 200) r = await fetch('/content.json', { cache: 'no-store' });
+  data = await r.json();
+  data.hero ||= {}; data.contact ||= {};
+  data.about ||= []; data.experience ||= []; data.skills ||= []; data.programs ||= []; data.projects ||= [];
+  data.projects.forEach((p, i) => { p.id ||= 'p' + Date.now() + i; });
+  fillSimple(); renderXp(); renderProjects();
+  dirty = false; refreshSave(); status(data.updatedAt ? 'Last saved ' + new Date(data.updatedAt).toLocaleString() : 'Showing the starting content', '');
+}
+
+/* ---------- simple fields ---------- */
+function getPath(path) { return path.split('.').reduce((o, k) => (o || {})[k], data); }
+function setPath(path, v) { const ks = path.split('.'); const last = ks.pop(); ks.reduce((o, k) => (o[k] ||= {}), data)[last] = v; }
+function fillSimple() {
+  document.querySelectorAll('[data-bind]').forEach((el) => {
+    const v = getPath(el.dataset.bind), kind = el.dataset.kind;
+    el.value = kind === 'paras' ? (v || []).join('\n\n') : kind === 'lines' ? (v || []).join('\n') : (v ?? '');
+  });
+}
+document.addEventListener('input', (e) => {
+  const el = e.target.closest('[data-bind]');
+  if (!el || !data) return;
+  const kind = el.dataset.kind; let v = el.value;
+  if (kind === 'paras') v = v.split(/\n\s*\n/).map(t => t.trim()).filter(Boolean);
+  if (kind === 'lines') v = v.split('\n').map(t => t.trim()).filter(Boolean);
+  setPath(el.dataset.bind, v); markDirty();
+});
+
+/* ---------- experience ---------- */
+function renderXp() {
+  $('#xp-list').innerHTML = data.experience.map((x, i) => `
+    <div class="item" data-xp="${i}">
+      <div class="item-head"><strong>${esc(x.role || 'New role')}</strong>
+        <button class="btn small" type="button" data-xp-move="-1" ${i === 0 ? 'disabled' : ''} aria-label="Move up">↑</button>
+        <button class="btn small" type="button" data-xp-move="1" ${i === data.experience.length - 1 ? 'disabled' : ''} aria-label="Move down">↓</button>
+        <button class="btn small danger" type="button" data-xp-del>Delete</button></div>
+      <div class="row">
+        <div class="field"><label>Role</label><input type="text" data-xf="role" value="${esc(x.role)}"></div>
+        <div class="field"><label>When</label><input type="text" data-xf="when" value="${esc(x.when)}" placeholder="2023 – now"></div>
+      </div>
+      <div class="field"><label>Company or client · place</label><input type="text" data-xf="where" value="${esc(x.where)}"></div>
+      <div class="field"><label>What you did</label><textarea data-xf="text" rows="3">${esc(x.text)}</textarea></div>
+    </div>`).join('');
+}
+$('#xp-list').addEventListener('input', (e) => {
+  const f = e.target.dataset.xf; if (!f) return;
+  const i = +e.target.closest('[data-xp]').dataset.xp; data.experience[i][f] = e.target.value; markDirty();
+});
+$('#xp-list').addEventListener('click', (e) => {
+  const item = e.target.closest('[data-xp]'); if (!item) return; const i = +item.dataset.xp;
+  if (e.target.closest('[data-xp-del]')) { if (!confirm('Delete this role?')) return; data.experience.splice(i, 1); }
+  else if (e.target.closest('[data-xp-move]')) { const d = +e.target.closest('[data-xp-move]').dataset.xpMove; const [x] = data.experience.splice(i, 1); data.experience.splice(i + d, 0, x); }
+  else return;
+  renderXp(); markDirty();
+});
+$('#xp-add').addEventListener('click', () => { data.experience.push({ role: '', when: '', where: '', text: '' }); renderXp(); markDirty(); });
+
+/* ---------- projects ---------- */
+function thumbHtml(p) {
+  if (p.video) return `<video src="${esc(p.video)}" ${p.img ? `poster="${esc(p.img)}"` : ''} muted playsinline loop preload="metadata"></video>`;
+  if (p.img) return `<img src="${esc(p.img)}" alt="">`;
+  if (p.link) return 'Video link set';
+  return 'No cover yet';
+}
+function renderProjects() {
+  const n = data.projects.length;
+  $('#proj-list').innerHTML = data.projects.map((p, i) => `
+    <div class="item" data-p="${i}">
+      <div class="item-head"><strong>${esc(p.title || 'New project')}</strong>
+        <button class="btn small" type="button" data-move="-1" ${i === 0 ? 'disabled' : ''} aria-label="Move up">↑</button>
+        <button class="btn small" type="button" data-move="1" ${i === n - 1 ? 'disabled' : ''} aria-label="Move down">↓</button>
+        <button class="btn small danger" type="button" data-del>Delete</button></div>
+      <div class="proj">
+        <div>
+          <div class="thumb">${thumbHtml(p)}</div>
+          <div class="media-btns">
+            <label class="btn small" style="margin:0;text-transform:none;letter-spacing:.04em;color:var(--ink)">Cover image<input type="file" accept="image/*" data-upload="img" hidden></label>
+            <label class="btn small" style="margin:0;text-transform:none;letter-spacing:.04em;color:var(--ink)">Video file<input type="file" accept="video/*" data-upload="video" hidden></label>
+          </div>
+          <div class="media-btns">
+            ${p.img ? '<button class="btn small" type="button" data-clear="img">Remove cover</button>' : ''}
+            ${p.video ? '<button class="btn small" type="button" data-clear="video">Remove video</button>' : ''}
+          </div>
+          <div class="progress" hidden><i></i></div>
+          <div class="filelabel" data-fl></div>
+        </div>
+        <div>
+          <div class="row">
+            <div class="field"><label>Title</label><input type="text" data-f="title" value="${esc(p.title)}"></div>
+            <div class="field"><label>Category</label><select data-f="cat">${Object.entries(CATS).map(([k, v]) => `<option value="${k}" ${p.cat === k ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
+          </div>
+          <div class="row3">
+            <div class="field"><label>Year</label><input type="text" data-f="year" value="${esc(p.year)}"></div>
+            <div class="field"><label>Format</label><input type="text" data-f="format" value="${esc(p.format)}" placeholder="9:16 video"></div>
+            <div class="field"><label>Tools</label><input type="text" data-f="tools" value="${esc(p.tools)}"></div>
+          </div>
+          <div class="field"><label>My role</label><input type="text" data-f="role" value="${esc(p.role)}"></div>
+          <div class="field"><label>About this project</label><textarea data-f="text" rows="3">${esc(p.text)}</textarea></div>
+          <div class="field"><label>Video link (YouTube, Vimeo or any page)</label><input type="url" data-f="link" value="${esc(p.link)}" placeholder="https://youtu.be/…"></div>
+          <p class="hint">Use a link for long films; an uploaded video file plays right on your site.</p>
+        </div>
+      </div>
+    </div>`).join('');
+}
+$('#proj-list').addEventListener('input', (e) => {
+  const f = e.target.dataset.f; if (!f) return;
+  const i = +e.target.closest('[data-p]').dataset.p; data.projects[i][f] = e.target.value;
+  if (data.projects[i].example) delete data.projects[i].example;
+  markDirty();
+});
+$('#proj-list').addEventListener('change', (e) => {
+  if (e.target.dataset.f === 'cat') return;          // handled by input
+  const kind = e.target.dataset.upload; if (!kind || !e.target.files[0]) return;
+  const item = e.target.closest('[data-p]');
+  uploadMedia(+item.dataset.p, kind, e.target.files[0], item);
+  e.target.value = '';
+});
+$('#proj-list').addEventListener('click', (e) => {
+  const item = e.target.closest('[data-p]'); if (!item) return; const i = +item.dataset.p; const p = data.projects[i];
+  if (e.target.closest('[data-del]')) {
+    if (!confirm('Delete "' + (p.title || 'this project') + '"? Its uploaded files are removed when you save.')) return;
+    [p.img, p.video].filter(isBlob).forEach(u => toDelete.push(u));
+    data.projects.splice(i, 1);
+  } else if (e.target.closest('[data-move]')) {
+    const d = +e.target.closest('[data-move]').dataset.move; const [x] = data.projects.splice(i, 1); data.projects.splice(i + d, 0, x);
+  } else if (e.target.closest('[data-clear]')) {
+    const k = e.target.closest('[data-clear]').dataset.clear; if (isBlob(p[k])) toDelete.push(p[k]); p[k] = '';
+  } else return;
+  renderProjects(); markDirty();
+});
+document.querySelectorAll('[data-add-project]').forEach(b => b.addEventListener('click', () => {
+  const p = { id: 'p' + Date.now(), cat: 'instagram', title: '', year: String(new Date().getFullYear()), format: '', role: '', tools: '', text: '', img: '', video: '', link: '' };
+  if (b.dataset.addProject === 'top') data.projects.unshift(p); else data.projects.push(p);
+  renderProjects(); markDirty();
+  const el = document.querySelector(`[data-p="${b.dataset.addProject === 'top' ? 0 : data.projects.length - 1}"]`); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}));
+
+function cleanName(name) {
+  const dot = name.lastIndexOf('.');
+  const base = (dot > 0 ? name.slice(0, dot) : name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'file';
+  return base + (dot > 0 ? name.slice(dot).toLowerCase().replace(/[^.a-z0-9]/g, '') : '');
+}
+function sizeText(b) { return b > 1e9 ? (b / 1e9).toFixed(2) + ' GB' : (b / 1e6).toFixed(1) + ' MB'; }
+
+async function uploadMedia(i, kind, file, item) {
+  const project = data.projects[i];
+  const bar = item.querySelector('.progress'), fill = bar.querySelector('i'), label = item.querySelector('[data-fl]');
+  bar.hidden = false; fill.style.width = '0%'; label.textContent = 'Uploading ' + file.name + ' (' + sizeText(file.size) + ')…';
+  busyUploads++; refreshSave(); status('Uploading…', 'busy');
+  try {
+    const blob = await upload((kind === 'img' ? 'covers/' : 'videos/') + cleanName(file.name), file, {
+      access: 'public',
+      handleUploadUrl: '/api/upload',
+      clientPayload: encodeURIComponent(pw),
+      headers: authHeaders(),
+      multipart: file.size > 20 * 1024 * 1024,
+      contentType: file.type || undefined,
+      onUploadProgress: (ev) => { fill.style.width = Math.round(ev.percentage) + '%'; },
+    });
+    if (isBlob(project[kind])) toDelete.push(project[kind]);
+    project[kind] = blob.url;
+    if (project.example) delete project.example;
+    label.textContent = 'Uploaded. Click Save changes to publish.';
+    renderProjects(); markDirty();
+    status('Upload finished: remember to save', 'ok');
+  } catch (e) {
+    label.textContent = 'Upload failed: ' + e.message;
+    status('Upload failed', 'bad');
+  } finally {
+    busyUploads--; refreshSave();
+    setTimeout(() => { bar.hidden = true; }, 1200);
+  }
+}
+
+/* ---------- save ---------- */
+$('#save').addEventListener('click', async () => {
+  $('#save').disabled = true; status('Saving…', 'busy');
+  try {
+    const r = await fetch('/api/content', { method: 'POST', headers: { ...authHeaders(), 'content-type': 'application/json' }, body: JSON.stringify(data) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || 'Saving failed.');
+    data.updatedAt = j.updatedAt; dirty = false;
+    const still = JSON.stringify(data);
+    const gone = toDelete.filter(u => !still.includes(u)); toDelete = [];
+    for (const url of gone) { fetch('/api/media-delete', { method: 'POST', headers: { ...authHeaders(), 'content-type': 'application/json' }, body: JSON.stringify({ url }) }).catch(() => {}); }
+    status('Saved. Your site shows it within a minute.', 'ok');
+  } catch (e) {
+    status(e.message, 'bad');
+  } finally { refreshSave(); }
+});
+</script>
+</body>
+</html>

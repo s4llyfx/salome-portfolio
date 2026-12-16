@@ -1,56 +1,32 @@
 # Salome Gogosashvili: portfolio
 
-One file, `index.html`. No build step. Double-click it to open it in a browser.
+- **The site:** `index.html`. Hosted on Vercel; also mirrored on GitHub Pages at
+  https://s4llyfx.github.io/salome-portfolio/ (GitHub Pages has no admin and always shows the built-in content).
+- **Admin page:** `/admin` on the Vercel address. Sign in with the password set as
+  `ADMIN_PASSWORD` in Vercel → Project → Settings → Environment Variables.
 
-The page has four parts: your name, **Work** (filterable by Instagram, AI creation, UGC,
-Freestyle), **About** (your experience, skills and programs) and **Contact**. There is no
-booking or form; it is for viewing only.
+## What the admin page edits
 
-The previous saber version is kept in `versions/index-v1-sabers.html`.
+Everything visible on the site except your name: the top lines (location, profession, intro),
+About, Experience, Skills, Programs, Contact, and all projects (add, edit, reorder, delete, upload
+covers and videos, or paste a YouTube/Vimeo link). Click **Save changes**; visitors see it within
+a minute.
 
-## Adding your projects
+## Where things are stored
 
-1. Make a folder called `works` next to `index.html` and put your files in it.
-   Covers work best at 4:5 (1080x1350). Videos should be short, muted-friendly MP4s.
-2. Open `index.html`, search for `YOUR PROJECTS`, and edit the list under it. Each project:
+- Texts and the project list: one file, `site/content.json`, in your Vercel Blob storage.
+  `content.json` in this folder is only the starting point the admin uses before the first save.
+- Uploaded covers and videos: Vercel Blob storage, uploaded straight from your browser.
+  There is no file-size cap in the code (Vercel allows files up to 5 TB), and files are stored
+  exactly as uploaded, with no recompression.
+- **Free plan allowance (Vercel Hobby):** 1 GB of storage and 10 GB of streaming per month.
+  Vercel does not charge you if you go over; Blob storage pauses until the month resets.
+  For more, upgrade the Vercel plan, or use YouTube/Vimeo links for long films.
 
-```js
-{cat:"ugc", title:"Hair care routine ad", year:"2025", format:"9:16 video",
- role:"On camera, shoot, edit", tools:"CapCut",
- img:"works/haircare.jpg", video:"works/haircare.mp4",
- text:"What you did, how you made it and what came out of it."},
-```
+## Code
 
-- `cat` must be one of `instagram`, `ai`, `ugc`, `freestyle`
-- `img` is the cover. `video` is optional: it plays when someone's mouse is on the project
-  and plays with sound controls when they open it.
-- Delete `example:true` (and the example projects) once your real work is in.
-
-Every project shows in black and white and turns colour, grows slightly and glows as the
-mouse comes near. On phones it turns colour as it passes the middle of the screen.
-
-## Details to confirm
-
-These markers are hidden right now. To see them, change `<html lang="en">` at the top of
-`index.html` to `<html lang="en" class="todo">`. Anything that then shows an
-**amber dotted underline** is a guess or a placeholder: your city, the second
-About paragraph (write your experience there), the Skills and Programs lists, your email,
-Instagram, WhatsApp and Telegram. When one is right, delete its `data-confirm` attribute and the
-underline goes away. Search the file for `data-confirm` to find them all.
-
-## Putting it on a domain
-
-1. Buy the domain (Porkbun, Namecheap or Cloudflare, roughly $10-15 a year for a `.com`).
-2. Make a free account on **Netlify** or **Cloudflare Pages** and drag this folder onto the
-   dashboard (include the `works` folder; leave out `versions` if you like).
-3. Before uploading, find the comment near the top of `index.html` that starts with
-   "When the domain is live", put your domain in the two lines inside it and take them out of
-   the comment. Add a `share.jpg` (1200x630) next to `index.html`: that is the picture people
-   see when you send the link in Instagram DMs or WhatsApp.
-4. In the host's dashboard add your domain, then paste the DNS records it gives you into your
-   registrar. HTTPS is automatic.
-
-Hosting a site like this is free on both; the domain is the only yearly cost.
-
-Large video files make the site slow. Keep each clip under about 10 MB, or host long videos on
-YouTube or Vimeo and use a short preview clip here.
+- `api/` — small server functions on Vercel: `login`, `content` (read/save), `upload`
+  (one-time upload tokens), `media-delete` (removes replaced files).
+- `package.json` — the one library they need, `@vercel/blob`.
+- Changes made with Claude are committed and pushed to `main` automatically; Vercel and
+  GitHub Pages publish each push within about a minute.

@@ -341,9 +341,23 @@ footer{padding-block:32px 44px;background:var(--hair) top center/100% 1px no-rep
 /* groovy display face for the name, headings, menu and top-bar name */
 .name,.h2,.menu a{font-family:var(--f-display);font-weight:500}
 
+/* editable blocks wait (briefly) for the admin's saved content */
+html.pending .dyn{visibility:hidden}
+.v-media.wide{aspect-ratio:16/9}
+.v-media iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.watch{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;
+  margin:auto;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--silver-hi);text-decoration:none;
+  border:1px solid rgba(205,209,217,.32);background:rgba(6,5,9,.6)}
+
 /* background dust ------------------------------------------------------ */
 #dust{position:absolute;inset:0;width:100%;height:100%}
 </style>
+<script>
+  if (location.protocol !== "file:") {
+    document.documentElement.classList.add("pending");
+    setTimeout(function(){ document.documentElement.classList.remove("pending"); }, 2600);
+  }
+</script>
 </head>
 <body>
 <a class="skip" href="#work">Skip to the work</a>
@@ -377,13 +391,13 @@ footer{padding-block:32px 44px;background:var(--hair) top center/100% 1px no-rep
   <section class="hero">
     <div class="wrap hero-grid">
     <div class="hero-in">
-      <p class="label enter" style="--d:0">Based in <span data-confirm>Tbilisi, Georgia</span></p>
+      <p class="label enter dyn" style="--d:0">Based in <span data-confirm>Tbilisi, Georgia</span></p>
       <h1 class="name enter" style="--d:1" id="name">
         <span class="silver" data-text="Salome">Salome</span>
         <span class="silver" data-text="Gogosashvili">Gogosashvili</span>
       </h1>
-      <p class="role enter" style="--d:2">Video editor &amp; content creator</p>
-      <p class="intro enter" style="--d:3">Instagram content, AI creation, UGC and freestyle work.</p>
+      <p class="role enter dyn" style="--d:2">Video editor &amp; content creator</p>
+      <p class="intro enter dyn" style="--d:3">Instagram content, AI creation, UGC and freestyle work.</p>
       <a class="cue enter" style="--d:4" href="#work"><span>View work</span><span class="arrow" aria-hidden="true">&darr;</span></a>
     </div>
     <div class="orbit enter" style="--d:3" id="orbit" role="group" aria-label="Featured work"></div>
@@ -410,7 +424,7 @@ footer{padding-block:32px 44px;background:var(--hair) top center/100% 1px no-rep
   <section class="sec" id="about">
     <div class="wrap">
       <h2 class="h2"><span class="silver" data-text="About">About</span></h2>
-      <div class="bio">
+      <div class="bio dyn">
         <p>I&rsquo;m a video editor and content creator working in four lanes: Instagram, AI creation, UGC and freestyle. Every project on
           this page has a short note on what I did, the tools I used and what came out of it.</p>
         <p data-confirm>Replace this paragraph with a few lines about you: what drives your work and the kind of
@@ -422,7 +436,7 @@ footer{padding-block:32px 44px;background:var(--hair) top center/100% 1px no-rep
   <section class="sec" id="experience">
     <div class="wrap">
       <h2 class="h2"><span class="silver" data-text="Experience">Experience</span></h2>
-      <ol class="xp">
+      <ol class="xp dyn">
         <li>
           <span class="xp-when" data-confirm>2024 &ndash; now</span>
           <div>
@@ -446,7 +460,7 @@ footer{padding-block:32px 44px;background:var(--hair) top center/100% 1px no-rep
   </section>
 
   <section class="sec" id="skills">
-    <div class="wrap two">
+    <div class="wrap two dyn">
       <div>
         <h2 class="h2"><span class="silver" data-text="Skills">Skills</span></h2>
         <ul class="tags" data-confirm-list>
@@ -479,11 +493,11 @@ footer{padding-block:32px 44px;background:var(--hair) top center/100% 1px no-rep
     <div class="wrap">
       <h2 class="h2"><span class="silver" data-text="Contact">Contact</span></h2>
       <p class="contact-lede">Open to brand partnerships and creative roles.</p>
-      <div class="email-row">
+      <div class="email-row dyn">
         <span class="email" id="email-text" data-confirm>hello@yourdomain.com</span>
         <button class="btn" type="button" id="copy-email">Copy email</button>
       </div>
-      <ul class="contact-list">
+      <ul class="contact-list dyn">
         <li><span class="k">Instagram</span><a class="v u-link" data-confirm href="https://instagram.com/yourhandle" target="_blank" rel="noopener">@yourhandle</a></li>
         <li><span class="k">WhatsApp</span><a class="v u-link" data-confirm href="https://wa.me/995500000000" target="_blank" rel="noopener">+995 500 00 00 00</a></li>
         <li><span class="k">Telegram</span><a class="v u-link" data-confirm href="https://t.me/yourhandle" target="_blank" rel="noopener">@yourhandle</a></li>
@@ -504,6 +518,18 @@ footer{padding-block:32px 44px;background:var(--hair) top center/100% 1px no-rep
 </div>
 
 <script>
+/* Saved content from the admin page (Vercel). Anywhere else, or if it takes too long, the built-in content is used. */
+window.SITE_CONTENT = (function(){
+  if (location.protocol === "file:" || !window.fetch) return Promise.resolve(null);
+  var ctl = window.AbortController ? new AbortController() : null;
+  var timer = setTimeout(function(){ if (ctl) ctl.abort(); }, 2500);
+  return fetch("/api/content", { signal: ctl ? ctl.signal : undefined })
+    .then(function(r){ clearTimeout(timer); return r.status === 200 ? r.json() : null; })
+    .catch(function(){ clearTimeout(timer); return null; });
+})();
+</script>
+<script>
+window.SITE_CONTENT.then(function(C){
 (function(){
   "use strict";
 
@@ -548,6 +574,59 @@ footer{padding-block:32px 44px;background:var(--hair) top center/100% 1px no-rep
   function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){
     return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
 
+  /* ---- content saved in the admin page replaces the built-in examples ---- */
+  if (C && Array.isArray(C.projects)) {
+    WORK = C.projects.filter(function(w){ return w && LABEL[w.cat]; });
+  }
+  function setText(sel, txt){ var el = document.querySelector(sel); if (el && txt != null) el.textContent = txt; }
+  function renderContent(c){
+    if (!c) return;
+    var h = c.hero || {};
+    if (h.location != null) setText(".hero .label", h.location ? "Based in " + h.location : "");
+    setText(".hero .role", h.role);
+    setText(".hero .intro", h.intro);
+    if (Array.isArray(c.about)) {
+      document.querySelector("#about .bio").innerHTML = c.about.filter(Boolean).map(function(t){ return "<p>" + esc(t) + "</p>"; }).join("");
+    }
+    if (Array.isArray(c.experience)) {
+      document.querySelector("#experience .xp").innerHTML = c.experience.map(function(x){
+        return '<li><span class="xp-when">' + esc(x.when) + '</span><div><h3 class="xp-role">' + esc(x.role) + '</h3>' +
+          (x.where ? '<p class="xp-where">' + esc(x.where) + '</p>' : '') +
+          (x.text ? '<p class="xp-text">' + esc(x.text) + '</p>' : '') + '</div></li>';
+      }).join("");
+    }
+    var lists = document.querySelectorAll("#skills .tags");
+    function tags(arr){ return (arr || []).filter(Boolean).map(function(t){ return "<li>" + esc(t) + "</li>"; }).join(""); }
+    if (Array.isArray(c.skills) && lists[0]) lists[0].innerHTML = tags(c.skills);
+    if (Array.isArray(c.programs) && lists[1]) lists[1].innerHTML = tags(c.programs);
+    var k = c.contact;
+    if (k) {
+      if (k.email != null) setText("#email-text", k.email);
+      var rows = [];
+      function handle(v){ return String(v || "").trim().replace(/^@/, ""); }
+      if (k.instagram) rows.push(["Instagram", "https://instagram.com/" + encodeURIComponent(handle(k.instagram)), "@" + handle(k.instagram)]);
+      if (k.whatsapp) rows.push(["WhatsApp", "https://wa.me/" + String(k.whatsapp).replace(/[^0-9]/g, ""), k.whatsapp]);
+      if (k.telegram) rows.push(["Telegram", "https://t.me/" + encodeURIComponent(handle(k.telegram)), "@" + handle(k.telegram)]);
+      var html = rows.map(function(r){
+        return '<li><span class="k">' + r[0] + '</span><a class="v u-link" href="' + esc(r[1]) + '" target="_blank" rel="noopener">' + esc(r[2]) + '</a></li>';
+      }).join("");
+      if (k.location) html += '<li><span class="k">Location</span><span class="v">' + esc(k.location) + '</span></li>';
+      document.querySelector(".contact-list").innerHTML = html;
+    }
+  }
+  renderContent(C);
+  document.documentElement.classList.remove("pending");
+
+  /* video links: YouTube and Vimeo play inside the project, anything else opens in a new tab */
+  function embedFor(link){
+    if (!link) return null;
+    var m = String(link).match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{6,})/);
+    if (m) return { src: "https://www.youtube-nocookie.com/embed/" + m[1] + "?autoplay=1&rel=0", thumb: "https://i.ytimg.com/vi/" + m[1] + "/hqdefault.jpg" };
+    m = String(link).match(/vimeo\.com\/(?:video\/)?(\d+)/);
+    if (m) return { src: "https://player.vimeo.com/video/" + m[1] + "?autoplay=1", thumb: null };
+    return null;
+  }
+
   /* stand-in artwork until a real cover is added */
   var SPOTS = [
     ["22%","18%","78%","74%","70%","28%","160deg"], ["76%","22%","24%","80%","30%","60%","200deg"],
@@ -559,6 +638,13 @@ footer{padding-block:32px 44px;background:var(--hair) top center/100% 1px no-rep
       ';--x2:' + p[2] + ';--y2:' + p[3] + ';--x3:' + p[4] + ';--y3:' + p[5] + ';--a:' + p[6] + '"></span>';
   }
   function media(w, i, big){
+    var em = embedFor(w.link);
+    if (big && w.link && !w.video) {
+      return em ? '<iframe src="' + esc(em.src) + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="' + esc(w.title) + '"></iframe>'
+                : (w.img ? '<img class="media" src="' + esc(w.img) + '" alt="' + esc(w.title) + '">' : art(w, i)) +
+                  '<a class="watch" style="position:absolute;inset:auto 0 24px;width:max-content" href="' + esc(w.link) + '" target="_blank" rel="noopener">Watch</a>';
+    }
+    if (!w.img && em && em.thumb) w = Object.assign({}, w, { img: em.thumb });
     if (w.video) {
       return '<video class="media" src="' + esc(w.video) + '"' + (w.img ? ' poster="' + esc(w.img) + '"' : '') +
         ' muted loop playsinline preload="metadata"' + (big ? ' autoplay controls' : '') + '></video>';
@@ -927,7 +1013,7 @@ footer{padding-block:32px 44px;background:var(--hair) top center/100% 1px no-rep
     scrim.innerHTML =
       '<div class="viewer" role="dialog" aria-modal="true" aria-labelledby="v-title">' +
         '<button class="v-close" type="button" aria-label="Close project">&times;</button>' +
-        '<div class="v-media">' + media(w, i, true) + '</div>' +
+        '<div class="v-media' + (w.link && !w.video && embedFor(w.link) ? ' wide' : '') + '">' + media(w, i, true) + '</div>' +
         '<div class="v-body">' +
           '<p class="label">' + LABEL[w.cat] + (w.example ? ' &middot; example' : '') + '</p>' +
           '<h3 class="v-title" id="v-title">' + esc(w.title) + '</h3>' +
@@ -1282,6 +1368,7 @@ footer{padding-block:32px 44px;background:var(--hair) top center/100% 1px no-rep
     document.addEventListener("mouseleave", function(){ light.style.opacity = "0"; });
   }
 })();
+});
 </script>
 </body>
 </html>

@@ -1,0 +1,159 @@
+{
+  "hero": {
+    "location": "Tbilisi, Georgia",
+    "role": "Video editor & content creator",
+    "intro": "Instagram content, AI creation, UGC and freestyle work."
+  },
+  "about": [
+    "I’m a video editor and content creator working in four lanes: Instagram, AI creation, UGC and freestyle. Every project on this page has a short note on what I did, the tools I used and what came out of it.",
+    "Replace this paragraph with a few lines about you: what drives your work and the kind of projects you want to do next."
+  ],
+  "experience": [
+    {
+      "when": "2024 – now",
+      "role": "Freelance video editor & content creator",
+      "where": "Self-employed · Tbilisi and remote",
+      "text": "Short-form video for brands: Instagram reels and grids, AI-generated visuals, UGC ads and freestyle projects."
+    }
+  ],
+  "skills": [
+    "Short-form video",
+    "Reels editing",
+    "AI image generation",
+    "AI video",
+    "UGC filming",
+    "Art direction",
+    "Colour grading"
+  ],
+  "programs": [
+    "CapCut",
+    "Premiere Pro",
+    "After Effects",
+    "Photoshop",
+    "Lightroom",
+    "Midjourney",
+    "Runway",
+    "Canva"
+  ],
+  "contact": {
+    "email": "hello@yourdomain.com",
+    "instagram": "yourhandle",
+    "whatsapp": "+995 500 00 00 00",
+    "telegram": "yourhandle",
+    "location": "Tbilisi, Georgia"
+  },
+  "projects": [
+    {
+      "cat": "instagram",
+      "title": "Skincare launch reels",
+      "year": "2025",
+      "format": "9:16 reels",
+      "role": "Script, shoot, edit",
+      "tools": "CapCut, Lightroom",
+      "example": true,
+      "text": "A six-reel launch series for a serum drop, with three hook variants per reel so the brand could test openings in stories before posting to the grid.",
+      "img": "",
+      "video": "",
+      "link": "",
+      "id": "p1"
+    },
+    {
+      "cat": "ai",
+      "title": "AI jewellery stills",
+      "year": "2025",
+      "format": "1:1 stills",
+      "role": "Generation, retouch",
+      "tools": "Midjourney, Photoshop",
+      "example": true,
+      "text": "Catalogue shots for a small jewellery label: the real product placed into generated scenes, then retouched so the metal and stones read true.",
+      "img": "",
+      "video": "",
+      "link": "",
+      "id": "p2"
+    },
+    {
+      "cat": "ugc",
+      "title": "Hair care routine ad",
+      "year": "2025",
+      "format": "9:16 video",
+      "role": "On camera, shoot, edit",
+      "tools": "CapCut",
+      "example": true,
+      "text": "Shot on a phone in a real bathroom and cut as a routine rather than an ad, in three lengths for story, reel and feed.",
+      "img": "",
+      "video": "",
+      "link": "",
+      "id": "p3"
+    },
+    {
+      "cat": "freestyle",
+      "title": "Night drive",
+      "year": "2025",
+      "format": "16:9 film",
+      "role": "Everything",
+      "tools": "Premiere Pro, After Effects",
+      "example": true,
+      "text": "A one-take night drive cut to a friend's track. No client and no brief, just the edit.",
+      "img": "",
+      "video": "",
+      "link": "",
+      "id": "p4"
+    },
+    {
+      "cat": "instagram",
+      "title": "Café grid refresh",
+      "year": "2025",
+      "format": "4:5 posts",
+      "role": "Art direction, design",
+      "tools": "Photoshop, Canva",
+      "example": true,
+      "text": "A café's grid rebuilt around one warm palette and a repeating menu-card format, so a month of posts takes an afternoon.",
+      "img": "",
+      "video": "",
+      "link": "",
+      "id": "p5"
+    },
+    {
+      "cat": "ai",
+      "title": "AI avatar spots",
+      "year": "2025",
+      "format": "9:16 video",
+      "role": "Generation, voice sync",
+      "tools": "Runway, Premiere Pro",
+      "example": true,
+      "text": "One synthetic presenter across a set of short spots, kept to the same face and lighting from frame to frame.",
+      "img": "",
+      "video": "",
+      "link": "",
+      "id": "p6"
+    },
+    {
+      "cat": "ugc",
+      "title": "Tech unboxing set",
+      "year": "2024",
+      "format": "9:16 video",
+      "role": "Shoot, edit",
+      "tools": "Premiere Pro",
+      "example": true,
+      "text": "Four unboxings of one device, each with a different opening, so the hooks could rotate without a reshoot.",
+      "img": "",
+      "video": "",
+      "link": "",
+      "id": "p7"
+    },
+    {
+      "cat": "freestyle",
+      "title": "Colour study no. 4",
+      "year": "2024",
+      "format": "4:5 stills",
+      "role": "Shoot, grade",
+      "tools": "Lightroom",
+      "example": true,
+      "text": "Frames testing how far one magenta can be pushed against black before it reads as light instead of colour.",
+      "img": "",
+      "video": "",
+      "link": "",
+      "id": "p8"
+    }
+  ]
+}
